@@ -1,0 +1,133 @@
+<view class="page page-detail">
+  <view class="empty" wx:if="{{loading}}">
+    <view class="empty-main">加载中…</view>
+  </view>
+
+  <view class="empty" wx:if="{{notFound}}">
+    <view class="empty-main">物品不存在或已被删除</view>
+    <view class="empty-sub">返回首页看看其它闲置吧</view>
+  </view>
+
+  <block wx:if="{{item}}">
+    <view class="cover detail-cover" style="background:{{item.coverBg}}">
+      <image class="cover-img" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+      <text class="cover-char" wx:else>{{item.coverChar}}</text>
+    </view>
+
+    <view class="detail-main">
+      <view class="detail-title-row">
+        <view class="detail-title">{{item.title}}</view>
+        <text class="state-tag state-{{statusClass}}" wx:if="{{statusTag}}">{{statusTag}}</text>
+        <!-- 举报：不显眼的小字按钮，未登录或自己的物品不出现 -->
+        <text class="report-link" wx:if="{{canReport}}" bindtap="onReportTap">举报</text>
+      </view>
+
+      <view class="detail-price-row">
+        <text class="detail-price">{{item.priceText}}</text>
+        <text class="detail-views">浏览 {{item.views}}</text>
+      </view>
+
+      <view class="attr-list card">
+        <view class="attr-row">
+          <text class="attr-key">成色</text>
+          <text class="attr-value">{{item.condition}}</text>
+        </view>
+        <view class="attr-row">
+          <text class="attr-key">分类</text>
+          <text class="attr-value">{{item.category}}</text>
+        </view>
+        <view class="attr-row">
+          <text class="attr-key">校区地点</text>
+          <text class="attr-value">{{item.campus}}</text>
+        </view>
+        <view class="attr-row">
+          <text class="attr-key">发布时间</text>
+          <text class="attr-value">{{item.timeText}}</text>
+        </view>
+        <view class="attr-row">
+          <text class="attr-key">状态</text>
+          <text class="attr-value">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="seller-card card">
+        <view class="seller-avatar">{{item.sellerChar}}</view>
+        <view class="seller-info">
+          <view class="seller-name">{{item.sellerName}}{{mine ? '（我）' : ''}}</view>
+          <view class="seller-note">{{sellerNote}}</view>
+        </view>
+        <view class="btn-ghost small" wx:if="{{canContact}}" bindtap="goChat">私信</view>
+      </view>
+
+      <view class="desc-block card">
+        <view class="desc-title">物品描述</view>
+        <text class="desc-text">{{descText}}</text>
+      </view>
+
+      <!-- 评价统一在「私信页」和「我的 → 我买到的 / 我卖出的」里做，
+           商品详情页不再提供评价入口：评价的是人，不是这件商品。 -->
+
+      <!-- 评论区 -->
+      <view class="comment-block card">
+        <view class="cmt-head">
+          <text class="cmt-title">评论</text>
+          <text class="cmt-count">{{commentCount}} 条</text>
+        </view>
+
+        <view class="comment-list" wx:if="{{comments.length}}">
+          <view class="comment-item {{item.isReply ? 'is-reply' : ''}}" wx:for="{{comments}}" wx:key="id">
+            <view class="comment-avatar">{{item.avatarChar}}</view>
+            <view class="comment-body">
+              <view class="cmt-meta">
+                <text class="comment-name">{{item.userName}}</text>
+                <!-- 回复某条评论时标明回复给谁 -->
+                <text class="cmt-reply-to" wx:if="{{item.isReply}}">回复 {{item.replyToName}}</text>
+                <text class="comment-time">{{item.timeText}}</text>
+              </view>
+              <view class="comment-text">{{item.text}}</view>
+              <view class="cmt-actions">
+                <text class="cmt-action" data-id="{{item.id}}" data-name="{{item.userName}}" bindtap="onReplyComment">回复</text>
+                <text class="cmt-action cmt-danger" wx:if="{{item.mine}}" data-id="{{item.id}}" bindtap="onDeleteComment">删除</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="comment-empty" wx:else>
+          <text class="comment-empty-text">还没有评论，来说两句</text>
+        </view>
+
+        <view class="comment-reply-bar" wx:if="{{replyToId}}">
+          <text class="comment-reply-text">正在回复 {{replyToName}}</text>
+          <text class="comment-reply-cancel" bindtap="onCancelReply">取消</text>
+        </view>
+
+        <view class="comment-form">
+          <input class="comment-input"
+                 value="{{commentText}}"
+                 maxlength="200"
+                 confirm-type="send"
+                 placeholder="{{loggedIn ? commentPlaceholder : '登录后才能评论'}}"
+                 bindinput="onCommentInput"
+                 bindconfirm="onSubmitComment" />
+          <view class="btn-primary small comment-send" bindtap="onSubmitComment">发表</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="detail-bar" wx:if="{{item}}">
+    <view class="safe-tip">{{safeTip}}</view>
+    <view class="btn-ghost home-btn" bindtap="goHome">返回首页</view>
+    <view class="detail-actions">
+      <view class="btn-ghost fav-btn {{favorite ? 'is-fav' : ''}}" bindtap="onToggleFavorite">
+        <text class="fav-star">★</text>
+        <text>{{favoriteText}}</text>
+      </view>
+      <view class="btn-primary detail-contact" wx:if="{{canContact}}" bindtap="goChat">联系卖家</view>
+      <view class="self-tag" wx:elif="{{mine}}">这是你发布的物品</view>
+      <view class="self-tag" wx:else>{{statusTag}}，不再接受洽谈</view>
+    </view>
+  </view>
+
+</view>
