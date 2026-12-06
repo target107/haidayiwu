@@ -1,0 +1,244 @@
+/* 海大易物 · 全局样式
+   750rpx 设计宽度：H5 版按 375px 设计，这里一律 ×2 换成 rpx。
+   配色沿用 web/css/style.css：
+   主色 #0f766e / 主色深 #115e59 / 主色浅 #ccfbf1 / 价格 #d9480f
+   背景 #f4f6f7 / 卡片 #ffffff / 描边 #e6eaee / 次要文字 #6b7280 / 危险 #dc2626 */
+
+page {
+  background: #f4f6f7;
+  color: #1f2933;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 自定义 tabBar 占位：tabBar 是 fixed 定位、盖在页面上的，
+   tab 页底部必须留出「tabBar 高度 100rpx + 底部安全区」，否则最后一条内容会被压住 */
+.page-tabbar {
+  padding-bottom: calc(128rpx + env(safe-area-inset-bottom));
+}
+
+/* 卡片：白底圆角 + 轻投影 */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(15, 23, 42, 0.06);
+}
+
+/* 封面：有图显示图片，没图显示色块 + 标题首字（列表 / 详情 / 我的共用） */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 20rpx;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-char {
+  font-size: 52rpx;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.32);
+}
+
+/* 按钮（用 view 实现，不引第三方组件库） */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 36rpx;
+  border-radius: 999rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-primary.small {
+  padding: 16rpx 28rpx;
+  font-size: 26rpx;
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 36rpx;
+  border: 1rpx solid #e6eaee;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #1f2933;
+  font-size: 30rpx;
+}
+
+.btn-ghost.small {
+  padding: 12rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+}
+
+.btn-ghost.is-fav {
+  border-color: #fdba74;
+  background: #fff7ed;
+  color: #f97316;
+}
+
+/* 空状态 */
+.empty {
+  padding: 96rpx 48rpx;
+  text-align: center;
+}
+
+.empty-main {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #9aa2ab;
+}
+
+/* 表单字段（发布 / 登录共用） */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28rpx;
+}
+
+.field-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2933;
+}
+
+.req {
+  margin-left: 4rpx;
+  color: #dc2626;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 88rpx;
+  margin-top: 12rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid #e6eaee;
+  border-radius: 20rpx;
+  background: #ffffff;
+  font-size: 28rpx;
+  color: #1f2933;
+  box-sizing: border-box;
+}
+
+.field-error {
+  min-height: 32rpx;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #dc2626;
+}
+
+.field.is-invalid .field-input {
+  border-color: #dc2626;
+  background: #fff5f5;
+}
+
+/* ===================================================================
+   设计令牌 —— 全项目只用这几组值，界面才会整齐
+   颜色：主色 #0f766e / 主色深 #115e59 / 主色浅 #ccfbf1
+         价格 #d9480f / 危险 #dc2626 / 成功 #047857
+         文字 #1f2933 / 次要 #6b7280 / 弱 #9aa2ab / 描边 #e6eaee / 背景 #f4f6f7
+   圆角：8 / 16 / 24 rpx
+   间距：16 / 24 / 32 rpx
+   字号：22 / 26 / 30 / 36 rpx
+   =================================================================== */
+
+/* ---------- 骨架屏：加载时先占位，避免白屏 ---------- */
+
+.skeleton {
+  background: linear-gradient(90deg, #eef2f5 25%, #f7fafb 37%, #eef2f5 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 12rpx;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.skeleton-card {
+  display: flex;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 4rpx 20rpx rgba(15, 23, 42, 0.06);
+}
+
+.skeleton-cover {
+  width: 176rpx;
+  height: 176rpx;
+  margin-right: 22rpx;
+  border-radius: 20rpx;
+  flex: 0 0 auto;
+}
+
+.skeleton-body {
+  flex: 1;
+  padding-top: 8rpx;
+}
+
+.skeleton-line {
+  height: 26rpx;
+  margin-bottom: 18rpx;
+}
+
+.skeleton-line.w-70 { width: 70%; }
+.skeleton-line.w-40 { width: 40%; }
+.skeleton-line.w-55 { width: 55%; }
+
+/* ---------- 空状态：一个圆形图标 + 主副文案 ---------- */
+
+.empty-icon {
+  width: 132rpx;
+  height: 132rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ccfbf1, #e6f4f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  color: #0f766e;
+}
+
+/* ---------- 状态角标（商品卡片左上角） ---------- */
+
+.state-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx 0 16rpx 0;
+  font-size: 20rpx;
+  color: #ffffff;
+  background: rgba(15, 118, 110, 0.92);
+}
+
+.state-pin.is-off {
+  background: rgba(107, 114, 128, 0.92);
+}
+
+.state-pin.is-sold {
+  background: rgba(220, 38, 38, 0.9);
+}

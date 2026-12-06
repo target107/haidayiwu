@@ -1,0 +1,20 @@
+<!-- 自定义 tabBar：图标 + 文字，「我的」右上角带主色数字角标 -->
+<view class="tabbar">
+  <view class="tabbar-items">
+    <view class="tab-item {{selected === index ? 'is-active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="pagePath"
+          data-index="{{index}}"
+          bindtap="onTabTap">
+      <view class="tab-body">
+        <view class="tab-icon-wrap">
+          <image class="tab-icon" src="{{selected === index ? item.iconActive : item.icon}}" mode="aspectFit" />
+          <!-- 未读条数为 0 时整块不渲染 -->
+          <view class="tab-badge" wx:if="{{item.showBadge && unread}}">{{unreadText}}</view>
+        </view>
+        <text class="tab-label">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="tabbar-safe"></view>
+</view>

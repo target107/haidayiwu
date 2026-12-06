@@ -1,0 +1,390 @@
+/* 首页：顶部品牌区 + 三行筛选 + 商品卡片列表（H5 的 375px 尺寸 ×2 换成 rpx） */
+
+.list-head {
+  padding: 28rpx 28rpx 20rpx;
+  background: linear-gradient(180deg, #0f766e 0%, #0e7490 100%);
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+}
+
+.brand-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.brand-sub {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.82;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.search-input {
+  flex: 1 1 auto;
+  font-size: 26rpx;
+  color: #1f2933;
+}
+
+.filter-block {
+  padding: 16rpx 0 8rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #e6eaee;
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  padding-left: 24rpx;
+}
+
+.filter-label {
+  flex: 0 0 auto;
+  width: 60rpx;
+  padding-top: 14rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.chip-scroll {
+  flex: 1 1 auto;
+  width: 0;
+  padding: 8rpx 0;
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-block;
+  margin-right: 14rpx;
+  padding: 10rpx 22rpx;
+  border: 1rpx solid #e6eaee;
+  border-radius: 999rpx;
+  background: #f7f9fa;
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.chip.is-active {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 28rpx 4rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.link-btn {
+  color: #0f766e;
+  font-size: 24rpx;
+}
+
+/* ---------- 工具栏与已选标签 ---------- */
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 28rpx 8rpx;
+}
+
+.list-count {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid #e5e7eb;
+  background: #ffffff;
+  font-size: 26rpx;
+  color: #374151;
+}
+
+.filter-btn.is-on {
+  border-color: #0f766e;
+  color: #0f766e;
+  background: #f0fdfa;
+}
+
+.filter-badge {
+  margin-left: 8rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  padding: 0 6rpx;
+  border-radius: 15rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 20rpx;
+  text-align: center;
+}
+
+.filter-caret {
+  margin-left: 6rpx;
+  font-size: 20rpx;
+  color: #9aa2ab;
+}
+
+.active-tags {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4rpx 28rpx 8rpx;
+}
+
+.active-tag {
+  display: flex;
+  align-items: center;
+  margin: 6rpx 12rpx 6rpx 0;
+  padding: 6rpx 16rpx;
+  border-radius: 24rpx;
+  background: #f0fdfa;
+}
+
+.active-tag-group {
+  margin-right: 6rpx;
+  font-size: 22rpx;
+  color: #0f766e;
+  opacity: 0.75;
+}
+
+.active-tag-value {
+  font-size: 22rpx;
+  color: #0f766e;
+}
+
+.active-tag-x {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: #0f766e;
+  opacity: 0.6;
+}
+
+/* ---------- 筛选抽屉 ---------- */
+
+.filter-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.filter-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 91;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 28rpx 28rpx 0 0;
+  background: #ffffff;
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 12rpx;
+}
+
+.filter-panel-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.filter-panel-close {
+  font-size: 30rpx;
+  color: #9aa2ab;
+  padding: 0 10rpx;
+}
+
+.filter-panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 28rpx;
+}
+
+.fgroup {
+  margin-top: 20rpx;
+}
+
+.fgroup-title {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.fgrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.fchip {
+  margin: 0 14rpx 14rpx 0;
+  padding: 12rpx 24rpx;
+  border-radius: 28rpx;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 24rpx;
+}
+
+.fchip.is-active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.filter-panel-foot {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 28rpx 32rpx;
+  border-top: 1rpx solid #f1f5f9;
+}
+
+.filter-reset {
+  flex: 0 0 180rpx;
+  margin-right: 20rpx;
+}
+
+.filter-apply {
+  flex: 1;
+}
+
+/* ---------- 商品卡片（重构版）---------- */
+
+.item-list {
+  padding: 8rpx 24rpx 24rpx;
+}
+
+.item-card {
+  display: flex;
+  position: relative;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 4rpx 20rpx rgba(15, 23, 42, 0.06);
+}
+
+.item-cover-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  margin-right: 22rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.item-cover {
+  width: 176rpx;
+  height: 176rpx;
+}
+
+.item-cover .cover-char {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rpx 0;
+}
+
+.item-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2933;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.item-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 10rpx;
+}
+
+.item-price {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #d9480f;
+  line-height: 1;
+}
+
+.item-tag {
+  margin-left: 14rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.item-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #9aa2ab;
+}
+
+.item-seller {
+  max-width: 180rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-dot {
+  margin: 0 8rpx;
+}
+
+.item-campus {
+  max-width: 240rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-time {
+  margin-left: auto;
+}

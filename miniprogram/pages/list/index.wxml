@@ -1,0 +1,141 @@
+<view class="page page-list page-tabbar">
+  <view class="list-head">
+    <view class="brand">
+      <text class="brand-title">海大易物</text>
+      <text class="brand-sub">中国海洋大学 · 校园二手</text>
+    </view>
+    <view class="search-box">
+      <input class="search-input"
+             value="{{keyword}}"
+             type="text"
+             confirm-type="search"
+             placeholder="搜索物品名称或描述"
+             bindinput="onKeywordInput" />
+    </view>
+  </view>
+
+  <view class="list-toolbar">
+    <text class="list-count">{{countText}}</text>
+    <view class="toolbar-right">
+      <view class="filter-btn {{filterCount ? 'is-on' : ''}}" bindtap="onOpenFilter">
+        <text>筛选</text>
+        <text class="filter-badge" wx:if="{{filterCount}}">{{filterCount}}</text>
+        <text class="filter-caret">▾</text>
+      </view>
+      <text class="link-btn" wx:if="{{filterCount || keyword}}" bindtap="onResetTap">清空</text>
+    </view>
+  </view>
+
+  <!-- 收进抽屉后，已选条件仍以标签形式留在页面上，可单个点掉 -->
+  <view class="active-tags" wx:if="{{activeTags.length}}">
+    <view class="active-tag" wx:for="{{activeTags}}" wx:key="key" data-key="{{item.key}}" bindtap="onRemoveTag">
+      <text class="active-tag-group">{{item.group}}</text>
+      <text class="active-tag-value">{{item.value}}</text>
+      <text class="active-tag-x">✕</text>
+    </view>
+  </view>
+
+  <view class="item-list">
+    <!-- 加载中：骨架屏，避免白屏 -->
+    <block wx:if="{{loading}}">
+      <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton skeleton-cover"></view>
+        <view class="skeleton-body">
+          <view class="skeleton skeleton-line w-70"></view>
+          <view class="skeleton skeleton-line w-40"></view>
+          <view class="skeleton skeleton-line w-55"></view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="item-card card"
+            wx:for="{{items}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="goDetail">
+        <view class="item-cover-wrap">
+          <view class="cover item-cover" style="background:{{item.coverGradient}}">
+            <image class="cover-img" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+            <text class="cover-char" wx:else>{{item.coverChar}}</text>
+          </view>
+          <view class="state-pin {{item.statusSold ? 'is-sold' : (item.statusOn ? '' : 'is-off')}}" wx:if="{{!item.statusOn}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="item-body">
+          <view class="item-title">{{item.title}}</view>
+
+          <view class="item-price-row">
+            <text class="item-price">{{item.priceText}}</text>
+            <text class="item-tag">{{item.condition}}</text>
+          </view>
+
+          <view class="item-foot">
+            <text class="item-seller">{{item.sellerName}}</text>
+            <text class="item-dot">·</text>
+            <text class="item-campus">{{item.campus}}</text>
+            <text class="item-time">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!items.length}}">
+        <view class="empty-icon">◎</view>
+        <view class="empty-main">没有找到相关物品</view>
+        <view class="empty-sub">换个关键词，或者清空筛选看看全部</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 筛选抽屉：改完点「确定」才生效，中途关掉不影响当前列表 -->
+  <view class="filter-mask" wx:if="{{filterOpen}}" bindtap="onCloseFilter"></view>
+  <view class="filter-panel" wx:if="{{filterOpen}}">
+    <view class="filter-panel-head">
+      <text class="filter-panel-title">筛选</text>
+      <text class="filter-panel-close" bindtap="onCloseFilter">✕</text>
+    </view>
+
+    <scroll-view class="filter-panel-body" scroll-y>
+      <view class="fgroup">
+        <text class="fgroup-title">分类</text>
+        <view class="fgrid">
+          <view class="fchip {{draft.category === item ? 'is-active' : ''}}"
+                wx:for="{{categoryChips}}" wx:key="*this"
+                data-key="category" data-value="{{item}}" bindtap="onDraftTap">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="fgroup">
+        <text class="fgroup-title">成色</text>
+        <view class="fgrid">
+          <view class="fchip {{draft.condition === item ? 'is-active' : ''}}"
+                wx:for="{{conditionChips}}" wx:key="*this"
+                data-key="condition" data-value="{{item}}" bindtap="onDraftTap">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="fgroup">
+        <text class="fgroup-title">价格</text>
+        <view class="fgrid">
+          <view class="fchip {{draft.price === item ? 'is-active' : ''}}"
+                wx:for="{{priceChips}}" wx:key="*this"
+                data-key="price" data-value="{{item}}" bindtap="onDraftTap">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="fgroup">
+        <text class="fgroup-title">校区</text>
+        <view class="fgrid">
+          <view class="fchip {{draft.campus === item ? 'is-active' : ''}}"
+                wx:for="{{campusChips}}" wx:key="*this"
+                data-key="campus" data-value="{{item}}" bindtap="onDraftTap">{{item}}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="filter-panel-foot">
+      <view class="btn-ghost filter-reset" bindtap="onDraftReset">重置</view>
+      <view class="btn-primary filter-apply" bindtap="onApplyFilter">确定 · {{draftCount}} 件</view>
+    </view>
+  </view>
+</view>
