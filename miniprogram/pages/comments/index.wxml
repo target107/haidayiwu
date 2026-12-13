@@ -1,0 +1,84 @@
+<view class="page page-comments">
+  <block wx:if="{{loading}}">
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton skeleton-cover"></view>
+      <view class="skeleton-body">
+        <view class="skeleton skeleton-line w-70"></view>
+        <view class="skeleton skeleton-line w-40"></view>
+      </view>
+    </view>
+  </block>
+  <view class="cmt-head">
+    <text class="cmt-head-title">评论 {{total}} 条</text>
+    <view class="cmt-sorts">
+      <text class="cmt-sort {{sort === 'new' ? 'is-on' : ''}}" data-sort="new" bindtap="onSortTap">最新</text>
+      <text class="cmt-sort {{sort === 'old' ? 'is-on' : ''}}" data-sort="old" bindtap="onSortTap">最早</text>
+    </view>
+  </view>
+
+  
+
+  <view class="cmt-list" wx:if="{{!loading && threads.length}}">
+    <view class="cmt-thread card" wx:for="{{threads}}" wx:key="id">
+      <view class="cmt-row">
+        <view class="cmt-avatar">{{item.avatarChar}}</view>
+        <view class="cmt-body">
+          <view class="cmt-meta">
+            <text class="cmt-name">{{item.userName}}</text>
+            <text class="cmt-time">{{item.timeText}}</text>
+          </view>
+          <view class="cmt-text">{{item.text}}</view>
+          <view class="cmt-actions">
+            <text class="cmt-action" data-id="{{item.id}}" data-name="{{item.userName}}" bindtap="onReplyTap">回复</text>
+            <text class="cmt-action cmt-danger" wx:if="{{item.mine}}" data-id="{{item.id}}" bindtap="onDelete">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 楼层里的回复 -->
+      <view class="cmt-replies" wx:if="{{item.replies.length}}">
+        <view class="cmt-reply" wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id">
+          <view class="cmt-reply-meta">
+            <text class="cmt-reply-name">{{reply.userName}}</text>
+            <text class="cmt-reply-to" wx:if="{{reply.replyToName}}">回复 {{reply.replyToName}}</text>
+          </view>
+          <view class="cmt-reply-text">{{reply.text}}</view>
+          <view class="cmt-reply-actions">
+            <text class="cmt-action" data-id="{{item.id}}" data-name="{{reply.userName}}" bindtap="onReplyTap">回复</text>
+            <text class="cmt-action cmt-danger" wx:if="{{reply.mine}}" data-id="{{reply.id}}" bindtap="onDelete">删除</text>
+          </view>
+        </view>
+
+        <view class="cmt-more" wx:if="{{item.hasMore}}" data-id="{{item.id}}" bindtap="onToggleReplies">
+          展开 {{item.hiddenCount}} 条回复 ›
+        </view>
+        <view class="cmt-more" wx:elif="{{item.expanded && item.replyCount > 2}}" data-id="{{item.id}}" bindtap="onToggleReplies">
+          收起回复 ⌃
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !threads.length}}">
+    <view class="empty-icon">💬</view>
+    <view class="empty-main">还没有评论</view>
+    <view class="empty-sub">说说这件物品的情况，帮同学判断</view>
+  </view>
+
+  <view class="cmt-bar">
+    <view class="cmt-reply-hint" wx:if="{{replyToId}}">
+      <text>正在回复 {{replyToName}}</text>
+      <text class="cmt-reply-cancel" bindtap="onCancelReply">取消</text>
+    </view>
+    <view class="cmt-form">
+      <input class="cmt-input"
+             value="{{commentText}}"
+             maxlength="200"
+             confirm-type="send"
+             placeholder="{{loggedIn ? placeholder : '登录后才能评论'}}"
+             bindinput="onInput"
+             bindconfirm="onSubmit" />
+      <view class="btn-primary small cmt-send" bindtap="onSubmit">发表</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view class="page page-my-reports">
+  <block wx:if="{{loading}}">
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton skeleton-cover"></view>
+      <view class="skeleton-body">
+        <view class="skeleton skeleton-line w-70"></view>
+        <view class="skeleton skeleton-line w-40"></view>
+      </view>
+    </view>
+  </block>
+
+  <view class="my-report-list" wx:if="{{!loading && list.length}}">
+    <view class="my-report card" wx:for="{{list}}" wx:key="id">
+      <view class="my-report-head">
+        <text class="my-report-title">{{item.itemTitle}}</text>
+        <text class="my-report-tag {{item.verdictBad ? 'is-bad' : (item.verdictOk ? 'is-ok' : 'is-pending')}}">{{item.verdictText}}</text>
+      </view>
+
+      <view class="my-report-row">举报原因：{{item.reason}}</view>
+      <view class="my-report-row" wx:if="{{item.detail}}">补充说明：{{item.detail}}</view>
+      <view class="my-report-row muted">提交时间：{{item.timeText}}</view>
+
+      <view class="my-report-images" wx:if="{{item.images.length}}">
+        <image class="my-report-thumb"
+               wx:for="{{item.images}}" wx:for-item="img" wx:key="*this"
+               src="{{img}}" mode="aspectFill"
+               data-src="{{img}}" data-id="{{item.id}}" bindtap="onPreviewImage" />
+      </view>
+
+      <view class="my-report-result" wx:if="{{item.handled}}">
+        <view class="my-report-result-title">处理结果</view>
+        <view class="my-report-row" wx:if="{{item.note}}">判定理由：{{item.note}}</view>
+        <view class="my-report-row muted">处理时间：{{item.handledText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="empty-icon">⚑</view>
+    <view class="empty-main">{{emptyText}}</view>
+    <view class="empty-sub">在商品详情页点「举报」就能提交</view>
+  </view>
+</view>

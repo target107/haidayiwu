@@ -1,0 +1,159 @@
+<view class="page page-mine page-tabbar">
+  <!-- 第一段：身份卡（账号操作收进右上角设置） -->
+  <view class="mine-head card">
+    <view class="mine-avatar">{{user.avatarChar}}</view>
+    <view class="mine-info">
+      <view class="mine-name">{{user.nickname}}</view>
+      <view class="mine-meta">
+        <text class="mine-meta-item">学号 {{user.studentIdMasked}}</text>
+        <text class="mine-meta-item">{{user.campus}}</text>
+      </view>
+      <view class="mine-rating" wx:if="{{ratingText}}">{{ratingText}}</view>
+    </view>
+    <view class="mine-gear" bindtap="onOpenSettings">⚙</view>
+  </view>
+
+  <!-- 第二段：四个入口，图标宫格 -->
+  <view class="mine-grid">
+    <view class="mine-grid-item" bindtap="goMessages">
+      <view class="mine-grid-icon">✉</view>
+      <view class="mine-grid-text">消息</view>
+      <view class="mine-grid-badge" wx:if="{{unreadTotal}}">{{unreadText}}</view>
+    </view>
+    <view class="mine-grid-item" bindtap="goMyReports">
+      <view class="mine-grid-icon">⚑</view>
+      <view class="mine-grid-text">我的举报</view>
+    </view>
+    <view class="mine-grid-item" bindtap="goHistory">
+      <view class="mine-grid-icon">◷</view>
+      <view class="mine-grid-text">浏览记录</view>
+      <view class="mine-grid-sub">{{historyCount}} 件</view>
+    </view>
+    <view class="mine-grid-item" bindtap="onOpenSettings">
+      <view class="mine-grid-icon">⚙</view>
+      <view class="mine-grid-text">设置</view>
+    </view>
+  </view>
+
+  <!-- 第三段：四个分组，每组默认 3 条 -->
+  <view class="mine-group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+    <view class="group-head">
+      <text class="group-title">{{group.title}}</text>
+      <text class="group-count">{{group.count}} {{group.unit}}</text>
+      <text class="group-more" wx:if="{{group.count > 3}}"
+            data-key="{{group.key}}"
+            bindtap="onToggleGroup">{{group.expanded ? '收起' : '查看全部'}} {{group.expanded ? '' : '›'}}</text>
+    </view>
+
+    <view class="row-list" wx:if="{{group.items.length}}">
+      <view class="row-item card" wx:for="{{group.items}}" wx:key="id">
+        <block wx:if="{{group.key === 'posts'}}">
+          <view class="row-link" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="cover row-thumb" style="background:{{item.coverGradient}}">
+              <image class="cover-img" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+              <text class="cover-char" wx:else>{{item.coverChar}}</text>
+            </view>
+            <view class="row-body">
+              <view class="row-title">{{item.title}}</view>
+              <view class="row-price">{{item.priceText}}</view>
+              <view class="row-meta">
+                <text class="state-tag state-{{item.statusClass}}">{{item.statusText}}</text>
+                <text>{{item.timeText}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="row-actions">
+            <view class="btn-ghost small {{item.actionDisabled ? 'is-disabled' : ''}}"
+                  data-id="{{item.id}}"
+                  data-status="{{item.statusOn ? 'off' : 'on'}}"
+                  bindtap="onToggleStatus">{{item.actionText}}</view>
+          </view>
+        </block>
+
+        <block wx:elif="{{group.key === 'favorites'}}">
+          <view class="row-link" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="cover row-thumb" style="background:{{item.coverGradient}}">
+              <image class="cover-img" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+              <text class="cover-char" wx:else>{{item.coverChar}}</text>
+            </view>
+            <view class="row-body">
+              <view class="row-title">{{item.title}}</view>
+              <view class="row-price">{{item.priceText}}</view>
+              <view class="row-meta"><text>{{item.campus}} · {{item.sellerName}}</text></view>
+            </view>
+          </view>
+          <view class="row-actions">
+            <view class="btn-ghost small" data-id="{{item.id}}" bindtap="onUnfavorite">取消收藏</view>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="row-link" data-id="{{item.itemId}}" bindtap="goDetail">
+            <view class="row-body" style="flex:1">
+              <view class="row-title">{{item.itemTitle}}</view>
+              <view class="row-meta">
+                <text class="state-tag">{{item.statusText}}</text>
+                <text>{{group.key === 'bought' ? '卖家' : '买家'}} {{item.otherName}}</text>
+              </view>
+              <view class="deal-rates">
+                <view class="deal-rate" wx:if="{{item.myRating}}">
+                  <text class="deal-rate-label">我评价</text>
+                  <text class="deal-rate-star">{{item.myStars}}</text>
+                  <text class="deal-rate-text">{{item.myRating.comment || '无评语'}}</text>
+                </view>
+                <view class="deal-rate" wx:if="{{item.theirRating}}">
+                  <text class="deal-rate-label">{{group.key === 'bought' ? '卖家评价' : '买家评价'}}</text>
+                  <text class="deal-rate-star">{{item.theirStars}}</text>
+                  <text class="deal-rate-text">{{item.theirRating.comment || '无评语'}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="row-actions">
+            <view class="btn-ghost small {{item.canRate ? '' : 'is-disabled'}}"
+                  wx:if="{{item.statusSold}}"
+                  data-itemid="{{item.itemId}}"
+                  data-title="{{item.itemTitle}}"
+                  data-toid="{{item.toId}}"
+                  data-toname="{{item.toName}}"
+                  bindtap="onOpenRate">{{item.rated ? '已评价' : (group.key === 'bought' ? '评价卖家' : '评价买家')}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="group-empty" wx:else>
+      <text class="group-empty-icon">{{group.emptyIcon}}</text>
+      <view class="group-empty-body">
+        <view class="group-empty-main">{{group.emptyMain}}</view>
+        <view class="group-empty-sub">{{group.emptySub}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="course-note">
+    <text>本项目为中国海洋大学《软件工程》课程实践作业，非学校官方平台，不涉及任何真实交易服务。</text>
+  </view>
+
+  <!-- 评价弹层 -->
+  <view class="rate-mask" wx:if="{{rateLayer}}" bindtap="onCloseRate"></view>
+  <view class="rate-panel" wx:if="{{rateLayer}}">
+    <view class="rate-panel-title">评价 {{rateToName}}</view>
+    <view class="rate-stars">
+      <text class="rate-star {{item.on ? 'is-on' : ''}}"
+            wx:for="{{starList}}"
+            wx:key="score"
+            data-score="{{item.score}}"
+            bindtap="onPickStar">★</text>
+    </view>
+    <textarea class="rate-input"
+              value="{{rateComment}}"
+              maxlength="100"
+              placeholder="说一句吧（可不填）"
+              bindinput="onRateCommentInput"></textarea>
+    <view class="rate-actions">
+      <view class="btn-ghost small" bindtap="onCloseRate">取消</view>
+      <view class="btn-primary small" bindtap="onSubmitRate">提交评价</view>
+    </view>
+  </view>
+</view>
