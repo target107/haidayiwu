@@ -1,0 +1,75 @@
+.my-report-list {
+  padding: 20rpx 20rpx 40rpx;
+}
+
+.my-report {
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+}
+
+.my-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.my-report-title {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2933;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.my-report-tag {
+  flex: 0 0 auto;
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.my-report-tag.is-ok { background: #ecfdf5; color: #047857; }
+.my-report-tag.is-bad { background: #fef2f2; color: #b91c1c; }
+.my-report-tag.is-pending { background: #f3f4f6; color: #6b7280; }
+
+.my-report-row {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #4b5563;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.my-report-row.muted {
+  color: #9aa2ab;
+  font-size: 22rpx;
+}
+
+.my-report-images {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.my-report-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 12rpx 12rpx 0;
+  border-radius: 12rpx;
+}
+
+.my-report-result {
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 12rpx;
+  background: #f8fafc;
+}
+
+.my-report-result-title {
+  font-size: 22rpx;
+  color: #64748b;
+  font-weight: 600;
+}

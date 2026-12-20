@@ -1,0 +1,80 @@
+/* 自定义 tabBar：图标 + 文字，右上角绿色数字角标
+   高度 100rpx（≈50px，与原生 tabBar 一致）+ 底部安全区 */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-top: 1rpx solid #e6eaee;
+  box-shadow: 0 -4rpx 20rpx rgba(15, 23, 42, 0.04);
+}
+
+.tabbar-items {
+  display: flex;
+  align-items: center;
+  height: 104rpx;
+}
+
+.tab-item {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tab-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 角标的定位基准：只包住图标本身，角标才贴在图标的右上角 */
+.tab-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.tab-label {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  color: #9aa2ab;
+}
+
+.tab-item.is-active .tab-label {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.tab-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -20rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 8rpx;
+  border-radius: 14rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 28rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(15, 118, 110, 0.35);
+}
+
+.tabbar-safe {
+  height: env(safe-area-inset-bottom);
+  background: #ffffff;
+}
