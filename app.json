@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/register/index",
+    "pages/list/index",
+    "pages/detail/index",
+    "pages/publish/index",
+    "pages/buyer-picker/index",
+    "pages/chat/index",
+    "pages/mine/index",
+    "pages/messages/index",
+    "pages/history/index",
+    "pages/comments/index",
+    "pages/my-reports/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#f3f8ff",
+    "navigationBarBackgroundColor": "#f4f9ff",
+    "navigationBarTitleText": "海大易物",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8a99b0",
+    "selectedColor": "#2f6fed",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/list/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/publish/index",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
