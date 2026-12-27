@@ -1,6 +1,0 @@
-{
-  "appid": "请填写小程序 AppID",
-  "secret": "请填写小程序 AppSecret（mp.weixin.qq.com → 开发 → 开发设置）",
-  "env": "zuoye-d4gzs4tam89486a70",
-  "functionName": "api"
-}
