@@ -1,0 +1,114 @@
+/* 自定义 tabBar：悬浮白条，首页/我的图标在上文字在下，中间是上浮的蓝色「发布」按钮 */
+
+.tabbar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(16rpx + env(safe-area-inset-bottom));
+  z-index: 1000;
+  padding: 10rpx 18rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.10);
+  border-radius: 42rpx;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 18rpx 46rpx rgba(20, 60, 140, 0.17), 0 2rpx 8rpx rgba(20, 60, 140, 0.05);
+}
+
+.tabbar-items {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+}
+
+.tab-item {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tab-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 8rpx 34rpx;
+  border-radius: 999rpx;
+}
+
+/* 角标的定位基准：只包住图标本身，角标才贴在图标的右上角 */
+.tab-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon {
+  width: 46rpx;
+  height: 44rpx;
+}
+
+.tab-label {
+  font-size: 22rpx;
+  line-height: 1.2;
+  color: #8a99b0;
+}
+
+.tab-item.is-active .tab-label {
+  color: #2f6fed;
+  font-weight: 700;
+}
+
+/* 中间发布按钮：蓝色圆形，向上浮出导航条 */
+.tab-item.is-publish .tab-body {
+  position: relative;
+  z-index: 2;
+  width: 126rpx;
+  height: 126rpx;
+  padding: 0;
+  gap: 2rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f93ff 0%, #2f6fed 100%);
+  box-shadow: 0 14rpx 30rpx rgba(47, 111, 237, 0.36), 0 0 0 8rpx #ffffff;
+  transform: translateY(-26rpx);
+}
+
+.tab-item.is-publish .tab-icon {
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.tab-item.is-publish .tab-label {
+  margin-top: -2rpx;
+  font-size: 22rpx;
+  line-height: 1.1;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tab-item.is-publish.is-active .tab-body {
+  box-shadow: 0 16rpx 34rpx rgba(47, 111, 237, 0.42), 0 0 0 8rpx #ffffff;
+}
+
+.tab-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -16rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 8rpx;
+  border: 2rpx solid #ffffff;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #ff7f55, #ef5a33);
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 10rpx rgba(232, 85, 47, 0.32);
+}
+
+.tabbar-safe {
+  display: none;
+}

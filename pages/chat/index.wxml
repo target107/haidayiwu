@@ -1,0 +1,107 @@
+<view class="page page-chat">
+  <view class="empty" wx:if="{{loading}}">
+    <view class="empty-main">加载中…</view>
+  </view>
+
+  <view class="empty" wx:if="{{notFound}}">
+    <view class="empty-main">物品不存在，无法开始私信</view>
+    <view class="empty-sub">返回首页再看看</view>
+  </view>
+
+  <view class="empty" wx:if="{{selfItem}}">
+    <view class="empty-main">这是你发布的物品</view>
+    <view class="empty-sub">自己不能给自己发私信，等买家来找你聊</view>
+  </view>
+
+  <view class="empty" wx:if="{{loadError}}">
+    <view class="empty-icon"><image class="empty-icon-img" src="/assets/icons/empty-chat.png" mode="aspectFit" /></view>
+    <view class="empty-main">私信加载失败</view>
+    <view class="empty-sub">网络不太稳定，请稍后再试</view>
+    <view class="btn-primary small empty-retry" bindtap="onRetryLoad">重新加载</view>
+  </view>
+
+  <block wx:if="{{!loading && !notFound && !selfItem && !loadError}}">
+    <view class="chat-head">
+      <view class="chat-title">{{isSeller ? buyerName : sellerName}}</view>
+      <view class="chat-sub">{{itemTitle}}</view>
+    </view>
+
+    <view class="chat-hint">{{safeTip}}</view>
+  <!-- 成交状态条：已售出 / 已下架时说明这笔交易到底成没成 -->
+  <view class="chat-deal-bar tone-{{dealBarTone}}" wx:if="{{dealBarText}}">{{dealBarText}}</view>
+
+    <scroll-view class="chat-list" scroll-y scroll-into-view="{{scrollTarget}}" scroll-with-animation>
+      <view wx:for="{{messages}}" wx:key="anchor" id="{{item.anchor}}">
+        <view class="msg {{item.isMe ? 'msg-me' : 'msg-seller'}}">
+          <view class="msg-avatar">{{item.avatar}}</view>
+          <view class="msg-body">
+            <!-- 引用：显示原消息快照 -->
+            <view class="msg-quote" wx:if="{{item.quote && !item.recalled}}"
+                  data-id="{{item.id}}"
+                  bindlongpress="onMessageLongPress">
+              <text class="msg-quote-name" wx:if="{{!item.quote.revoked}}">{{item.quote.name}}：</text>
+              <text class="msg-quote-text {{item.quote.revoked ? 'is-revoked' : ''}}">{{item.quote.text}}</text>
+            </view>
+
+            <!-- 已撤回：只留一行灰色说明，双方都看得到 -->
+            <view class="msg-recall" wx:if="{{item.recalled}}"
+                  data-id="{{item.id}}"
+                  bindlongpress="onMessageLongPress">{{item.text}}</view>
+
+            <!-- 图片消息：点开看大图 -->
+            <view class="msg-bubble msg-image" wx:elif="{{item.type === 'image'}}"
+                  data-id="{{item.id}}"
+                  data-src="{{item.image}}"
+                  bindtap="onPreviewImage"
+                  bindlongpress="onMessageLongPress">
+              <image class="msg-image-el" src="{{item.image}}" mode="widthFix" />
+            </view>
+
+            <view class="msg-bubble" wx:else
+                  data-id="{{item.id}}"
+                  bindlongpress="onMessageLongPress">{{item.text}}</view>
+
+            <text class="msg-time">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!messages.length}}">
+        <view class="empty-icon"><image class="empty-icon-img" src="/assets/icons/empty-edit.png" mode="aspectFit" /></view>
+        <view class="empty-main">还没有消息，发一句话试试</view>
+        <view class="empty-sub">约在校区公共区域当面交易更安全</view>
+      </view>
+    </scroll-view>
+
+    <!-- 引用条：出现在输入框上方，随消息一起发送 -->
+    <view class="chat-quote-bar" wx:if="{{quoteTarget}}">
+      <view class="chat-quote-main">
+        <view class="chat-quote-title">引用 {{quoteTarget.name}}</view>
+        <view class="chat-quote-text">{{quoteTarget.text}}</view>
+      </view>
+      <text class="chat-quote-cancel" bindtap="onCancelQuote">✕</text>
+    </view>
+
+    <view class="chat-input-bar">
+      <input class="chat-input"
+             value="{{inputValue}}"
+             maxlength="200"
+             confirm-type="send"
+             placeholder="说点什么…"
+             bindinput="onInput"
+             bindconfirm="onSend" />
+      <view class="img-btn" bindtap="onSendImage">图片</view>
+      <view class="btn-primary small send-btn {{sending ? 'is-disabled' : ''}}" bindtap="onSend">{{sending ? '发送中' : '发送'}}</view>
+    </view>
+  </block>
+
+  <!-- 长按消息的浮层菜单：只保留撤回 / 引用 / 删除 -->
+  <view class="msg-menu-mask" wx:if="{{menuVisible}}" bindtap="onCloseMenu" catchtouchmove="noop"></view>
+  <view class="msg-menu" wx:if="{{menuVisible}}"
+        style="top:{{menuTop}}px; left:{{menuLeft}}px;"
+        catchtouchmove="noop">
+    <view class="msg-menu-item" wx:if="{{menuCanRecall}}" bindtap="onMenuRecall">撤回</view>
+    <view class="msg-menu-item" wx:if="{{menuCanQuote}}" bindtap="onMenuQuote">引用</view>
+    <view class="msg-menu-item is-danger" bindtap="onMenuDelete">删除</view>
+  </view>
+</view>

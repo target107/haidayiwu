@@ -1,0 +1,145 @@
+/* 发布页：每个字段一张温柔卡片 + 图片上传位 + 琥珀色提示条 */
+
+.page-publish {
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 24rpx 36rpx;
+}
+
+.page-publish .field {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.07);
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 26rpx rgba(30, 75, 180, 0.06);
+}
+
+.page-publish .field.is-invalid {
+  border-color: #f1b8b8;
+}
+
+.page-publish .field-input {
+  margin-top: 14rpx;
+  border-color: #dce8fa;
+  border-radius: 20rpx;
+  background: #f7faff;
+}
+
+.page-publish .field-error {
+  min-height: 0;
+  margin-top: 6rpx;
+}
+
+.field-textarea {
+  min-height: 150rpx;
+  line-height: 1.6;
+}
+
+.field-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #1b2b45;
+}
+
+.picker-placeholder {
+  font-size: 28rpx;
+  color: #95a3b8;
+}
+
+.picker-arrow {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #90a4c0;
+}
+
+.image-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14rpx;
+  padding: 34rpx 24rpx;
+  border: 2rpx dashed #c0d8fb;
+  border-radius: 24rpx;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+}
+
+.image-picker::before {
+  content: '＋';
+  margin-bottom: 10rpx;
+  font-size: 48rpx;
+  line-height: 1;
+  color: #2f6fed;
+}
+
+.image-hint {
+  font-size: 24rpx;
+  color: #5f7390;
+  text-align: center;
+}
+
+.image-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260rpx;
+  margin-top: 14rpx;
+  border: 1rpx solid #dce8fa;
+  border-radius: 24rpx;
+  background: #eef5ff;
+  overflow: hidden;
+}
+
+.image-preview.has-image {
+  background: #eef5ff;
+}
+
+.image-preview-img {
+  width: 100%;
+  height: 100%;
+}
+
+.image-preview-remove {
+  position: absolute;
+  right: 14rpx;
+  top: 14rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(15, 35, 80, 0.62);
+  color: #ffffff;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.image-preview-text {
+  font-size: 24rpx;
+  color: #95a3b8;
+}
+
+.form-tip {
+  margin-top: 4rpx;
+  padding: 18rpx 22rpx;
+  border: 1rpx solid #ffe6c4;
+  border-radius: 20rpx;
+  background: #fff8ec;
+  color: #a25a0c;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.submit-btn {
+  height: 96rpx;
+  margin-top: 28rpx;
+  border-radius: 30rpx;
+}

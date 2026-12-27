@@ -1,0 +1,547 @@
+/* 我的：淡蓝头部身份卡 + 统计 + 两个列表（我发布的 / 我收藏的） */
+
+.badge {
+  margin-right: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+/* 信用评价：平均分 + 条数，跟在身份信息下面一行 */
+/* 登录态操作：切换账号 / 退出登录（两个按钮行为一致） */
+.mine-account-btn + .mine-body {
+  padding: 8rpx 24rpx 40rpx;
+}
+
+.mine-section {
+  margin-top: 32rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.section-count {
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+}
+
+.row-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.row-thumb {
+  flex: 0 0 auto;
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.row-thumb .cover-char {
+  font-size: 38rpx;
+}
+
+.row-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.row-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.row-price {
+  margin-top: 4rpx;
+  color: #e8552f;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #7f8da4;
+}
+
+.state-tag {
+  margin-right: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 10rpx;
+}
+
+.state-on {
+  background: #e5f0ff;
+  color: #205fcf;
+}
+
+.state-off {
+  background: #f0f4fa;
+  color: #7c8aa1;
+}
+
+.state-sold {
+  background: #fff1ea;
+  color: #c2512e;
+}
+
+.row-actions {
+  flex: 0 0 auto;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.row-actions .btn-ghost.small {
+  padding: 10rpx 20rpx;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.row-actions .btn-ghost + .btn-ghost {
+  margin-top: 10rpx;
+}
+
+/* 已售出：只展示状态，不渲染点击事件 */
+.row-actions .is-disabled {
+  border-color: #e4e9f2;
+  background: #f7f9fd;
+  color: #94a1b3;
+}
+
+/* 课程作业声明（与项目"非官方、不提供真实服务"的定位一致） */
+.course-note {
+  margin: 40rpx 24rpx 60rpx;
+  padding: 26rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.07);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #8492a8;
+  text-align: center;
+}
+/* ---------- 评价弹层（与私信页同一套视觉） ---------- */
+
+.rate-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1100;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.rate-panel {
+  position: fixed;
+  left: 40rpx;
+  right: 40rpx;
+  top: 50%;
+  z-index: 1101;
+  padding: 38rpx 32rpx 30rpx;
+  border-radius: 36rpx;
+  background: #ffffff;
+  box-shadow: 0 24rpx 60rpx rgba(20, 50, 120, 0.22);
+  transform: translateY(-50%);
+}
+
+.rate-panel-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rate-stars {
+  display: flex;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.rate-star {
+  padding: 0 12rpx;
+  color: #d1d5db;
+  font-size: 64rpx;
+  line-height: 1.2;
+}
+
+.rate-star.is-on {
+  color: #f5a524;
+}
+
+.rate-input {
+  margin-top: 24rpx;
+  padding: 18rpx 24rpx;
+  border: 1rpx solid #dce8fa;
+  border-radius: 20rpx;
+  background: #f7faff;
+  font-size: 26rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 120rpx;
+}
+
+.rate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28rpx;
+}
+
+.mine-stats /* ---------- 交易记录里的评价展示 ---------- */
+
+.deal-rates {
+  margin-top: 8rpx;
+}
+
+.deal-rate {
+  display: flex;
+  align-items: baseline;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.deal-rate-label {
+  flex: 0 0 auto;
+  margin-right: 10rpx;
+  color: #94a1b3;
+}
+
+.deal-rate-star {
+  flex: 0 0 auto;
+  margin-right: 10rpx;
+  color: #f5a524;
+  letter-spacing: 2rpx;
+}
+
+.deal-rate-text {
+  flex: 1;
+  color: #4b5563;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 我的页三段式 ---------- */
+
+.page-mine {
+  padding: 24rpx 24rpx calc(190rpx + env(safe-area-inset-bottom));
+}
+
+.mine-load-error {
+  margin: 0 0 24rpx;
+  padding: 28rpx;
+  text-align: center;
+}
+
+.mine-load-error-main {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1b2b45;
+}
+
+.mine-load-error-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6b7f9c;
+}
+
+/* 第一段：身份卡 */
+.mine-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 34rpx 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.75);
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #e6f1ff 0%, #cfe4ff 55%, #bcd8ff 100%);
+  box-shadow: 0 18rpx 40rpx rgba(30, 75, 180, 0.12);
+}
+
+.mine-head::before {
+  content: '';
+  position: absolute;
+  right: -70rpx;
+  top: -90rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.mine-head::after {
+  content: '';
+  position: absolute;
+  left: -50rpx;
+  bottom: -130rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+  pointer-events: none;
+}
+
+.mine-avatar {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 112rpx;
+  height: 112rpx;
+  line-height: 112rpx;
+  margin-right: 20rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #4f93ff 0%, #2f6fed 100%);
+  box-shadow: 0 8rpx 20rpx rgba(47, 111, 237, 0.25);
+  color: #ffffff;
+  font-size: 46rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mine-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.mine-name {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1b2b45;
+}
+
+.mine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6rpx;
+}
+
+.mine-meta-item {
+  margin-right: 16rpx;
+  font-size: 22rpx;
+  color: #5f7390;
+}
+
+.mine-rating {
+  display: inline-block;
+  margin-top: 8rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.12);
+  background: rgba(255, 255, 255, 0.66);
+  font-size: 22rpx;
+  color: #b45309;
+}
+
+.mine-gear {
+  position: absolute;
+  z-index: 1;
+  right: 24rpx;
+  top: 24rpx;
+  display: block;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #4f93ff 0%, #2f6fed 100%);
+  box-shadow: 0 8rpx 18rpx rgba(47, 111, 237, 0.25);
+  text-align: center;
+  font-size: 30rpx;
+  color: #ffffff;
+}
+
+/* 第二段：图标宫格 */
+.mine-grid {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 10rpx 6rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.07);
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(30, 75, 180, 0.07);
+}
+
+.mine-grid-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.mine-grid-icon {
+  display: block;
+  width: 76rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  border-radius: 26rpx;
+  background: #e8f2ff;
+  color: #205fcf;
+  font-size: 34rpx;
+  text-align: center;
+}
+
+.grid-msg .mine-grid-icon {
+  background: #e8f2ff;
+  color: #2f6fed;
+}
+
+.grid-report .mine-grid-icon {
+  background: #fff1e9;
+  color: #f26b3a;
+}
+
+.grid-history .mine-grid-icon {
+  background: #eaf1ff;
+  color: #3b6fd8;
+}
+
+.grid-settings .mine-grid-icon {
+  background: #fff7df;
+  color: #c8890a;
+}
+
+.mine-grid-text {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #32496c;
+}
+
+.mine-grid-sub {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: #94a1b3;
+}
+
+.mine-grid-badge {
+  position: absolute;
+  top: 14rpx;
+  right: 24rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border: 2rpx solid #ffffff;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #ff7f55, #ef5a33);
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+/* 第三段：四个分组 */
+.mine-group {
+  margin-top: 28rpx;
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  padding: 0 4rpx 12rpx;
+}
+
+.group-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1b2b45;
+}
+
+.group-title::before {
+  content: '';
+  display: inline-block;
+  width: 6rpx;
+  height: 26rpx;
+  margin-right: 12rpx;
+  border-radius: 3rpx;
+  background: #2f6fed;
+  vertical-align: -4rpx;
+}
+
+.group-count {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #93a2b8;
+}
+
+.group-more {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #2f6fed;
+  font-weight: 600;
+}
+
+.group-empty {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.06);
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 26rpx rgba(30, 75, 180, 0.05);
+}
+
+.group-empty-icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 18rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #e8f2ff, #d9e8ff);
+}
+
+.group-empty-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-empty-main {
+  font-size: 25rpx;
+  color: #4b5563;
+}
+
+.group-empty-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #94a1b3;
+}

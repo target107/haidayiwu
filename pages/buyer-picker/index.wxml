@@ -1,0 +1,91 @@
+<view class="page page-buyer-picker">
+  <view class="empty" wx:if="{{loading}}">
+    <view class="empty-main">加载中…</view>
+  </view>
+
+  <view class="empty" wx:if="{{loadError}}">
+    <view class="empty-icon"><image class="empty-icon-img" src="/assets/icons/empty-search.png" mode="aspectFit" /></view>
+    <view class="empty-main">{{errorText || '页面加载失败'}}</view>
+    <view class="empty-sub">请检查网络后再试</view>
+    <view class="picker-error-actions">
+      <view class="btn-ghost small" bindtap="goBack">返回</view>
+      <view class="btn-primary small" bindtap="onRetryPage">重新加载</view>
+    </view>
+  </view>
+
+  <block wx:if="{{!loading && !loadError && item}}">
+    <view class="picker-search">
+      <view class="picker-search-icon"></view>
+      <input class="picker-search-input"
+             value="{{keyword}}"
+             placeholder="搜索昵称、姓名或学号"
+             confirm-type="search"
+             bindinput="onKeywordInput"
+             bindconfirm="onSearchConfirm" />
+      <text class="picker-search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword">✕</text>
+    </view>
+
+    <view class="picker-summary card">
+      <view class="picker-item-title">{{item.title}}</view>
+      <view class="picker-item-meta">
+        <text class="picker-price">{{item.priceText}}</text>
+        <text class="picker-status picker-status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="picker-current" wx:if="{{currentBuyer}}">
+        <view class="picker-current-info">
+          <text class="picker-current-label">当前买家</text>
+          <text class="picker-current-name">{{currentBuyer.name}}</text>
+        </view>
+        <text class="picker-current-clear" bindtap="onClearBuyer">撤销指定买家</text>
+      </view>
+      <view class="picker-current picker-current-empty" wx:else>
+        <view class="picker-current-info">
+          <text class="picker-current-label">当前买家</text>
+          <text class="picker-current-name">{{noBuyerText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="picker-list-head">
+      <text class="picker-list-title">{{keyword ? '搜索结果' : '全部用户'}}</text>
+      <text class="picker-list-count" wx:if="{{!usersLoading}}">{{users.length}} 位</text>
+      <text class="picker-list-count" wx:else>搜索中…</text>
+    </view>
+
+    <view class="picker-error card" wx:if="{{usersError}}">
+      <view class="picker-error-text">用户列表加载失败</view>
+      <view class="btn-primary small" bindtap="onRetryUsers">重新加载</view>
+    </view>
+
+    <view class="picker-list" wx:if="{{users.length}}">
+      <view class="picker-user card {{currentBuyer && currentBuyer.id === user.id ? 'is-current' : ''}}"
+            wx:for="{{users}}"
+            wx:for-item="user"
+            wx:key="id"
+            data-id="{{user.id}}"
+            data-name="{{user.nickname}}"
+            bindtap="onPickUser">
+        <view class="picker-user-avatar">{{user.avatarChar}}</view>
+        <view class="picker-user-body">
+          <view class="picker-user-name">{{user.nickname}}</view>
+          <view class="picker-user-meta">
+            <text wx:if="{{user.campus}}">{{user.campus}}</text>
+            <text wx:if="{{user.studentIdMasked}}">学号 {{user.studentIdMasked}}</text>
+          </view>
+        </view>
+        <view class="picker-user-action" wx:if="{{currentBuyer && currentBuyer.id === user.id}}">当前</view>
+        <view class="picker-user-action" wx:else>{{pickActionText}}</view>
+      </view>
+    </view>
+
+    <view class="empty picker-no-user" wx:if="{{!usersLoading && !usersError && !users.length}}">
+      <view class="empty-icon"><image class="empty-icon-img" src="/assets/icons/empty-search.png" mode="aspectFit" /></view>
+      <view class="empty-main">没有找到匹配的同学</view>
+      <view class="empty-sub">换个昵称、姓名或学号试试</view>
+    </view>
+
+    <view class="picker-offline-wrap" wx:if="{{item.status !== 'sold'}}">
+      <view class="btn-ghost picker-offline" bindtap="onMarkOffline">不指定买家 · 线下成交</view>
+    </view>
+  </block>
+</view>

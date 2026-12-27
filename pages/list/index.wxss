@@ -1,0 +1,437 @@
+/* 首页：渐变品牌头图 + 悬浮搜索框 + 筛选工具栏 + 商品卡片列表 */
+
+.list-head {
+  position: relative;
+  overflow: hidden;
+  padding: 28rpx 24rpx 26rpx;
+  border-radius: 0 0 44rpx 44rpx;
+  background: linear-gradient(135deg, #eaf3ff 0%, #dbeafe 52%, #cfe4ff 100%);
+  box-shadow: 0 18rpx 40rpx rgba(30, 75, 180, 0.10);
+}
+
+.list-head::before {
+  content: '';
+  position: absolute;
+  right: -80rpx;
+  top: -100rpx;
+  width: 290rpx;
+  height: 290rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.list-head::after {
+  content: '';
+  position: absolute;
+  left: -70rpx;
+  bottom: -140rpx;
+  width: 250rpx;
+  height: 250rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.head-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-bottom: 22rpx;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  display: block;
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 18rpx;
+  border-radius: 26rpx;
+  box-shadow: 0 10rpx 24rpx rgba(47, 111, 237, 0.22);
+}
+
+.brand-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 2rpx;
+  color: #1b2b45;
+}
+
+.brand-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  color: #5f7390;
+}
+
+.search-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 82rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10rpx 26rpx rgba(30, 75, 180, 0.10);
+}
+
+.search-icon {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 16rpx;
+  border: 3rpx solid #3f82f5;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -9rpx;
+  bottom: -5rpx;
+  width: 12rpx;
+  height: 3rpx;
+  border-radius: 2rpx;
+  background: #3f82f5;
+  transform: rotate(45deg);
+}
+
+.search-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 26rpx;
+  color: #1b2b45;
+}
+
+/* ---------- 工具栏与已选标签 ---------- */
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 28rpx 8rpx;
+}
+
+.list-count {
+  font-size: 24rpx;
+  color: #6b7f9c;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.12);
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4rpx 14rpx rgba(30, 75, 180, 0.05);
+  font-size: 26rpx;
+  color: #2d4668;
+}
+
+.filter-btn.is-on {
+  border-color: #2f6fed;
+  background: #e8f2ff;
+  color: #205fcf;
+}
+
+.filter-badge {
+  margin-left: 8rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #ff7f55, #ef5a33);
+  color: #ffffff;
+  font-size: 20rpx;
+  text-align: center;
+}
+
+.filter-caret {
+  margin-left: 6rpx;
+  font-size: 20rpx;
+  color: #909fb5;
+}
+
+.link-btn {
+  margin-left: 20rpx;
+  color: #2f6fed;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.active-tags {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8rpx 28rpx 12rpx;
+}
+
+.active-tag {
+  display: flex;
+  align-items: center;
+  margin: 6rpx 12rpx 6rpx 0;
+  padding: 8rpx 18rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.10);
+  border-radius: 999rpx;
+  background: #e8f2ff;
+}
+
+.active-tag-group {
+  margin-right: 6rpx;
+  font-size: 22rpx;
+  color: #2f6fed;
+  opacity: 0.7;
+}
+
+.active-tag-value {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #205fcf;
+}
+
+.active-tag-x {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: #7d9bc8;
+}
+
+/* ---------- 筛选抽屉 ---------- */
+
+.filter-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: rgba(15, 35, 80, 0.52);
+}
+
+.filter-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  height: 78vh;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 44rpx 44rpx 0 0;
+  background: #ffffff;
+  box-shadow: 0 -20rpx 50rpx rgba(20, 50, 120, 0.18);
+}
+
+.filter-panel-head {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 30rpx 14rpx;
+  background: #ffffff;
+}
+
+.filter-panel-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #1b2b45;
+}
+
+.filter-panel-close {
+  padding: 0 10rpx;
+  font-size: 30rpx;
+  color: #8d9db4;
+}
+
+.filter-panel-body {
+  flex: 1 1 auto;
+  height: 0;
+  min-height: 0;
+  padding: 0 30rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.fgroup {
+  margin-top: 22rpx;
+}
+
+.fgroup-title {
+  font-size: 24rpx;
+  color: #6b7f9c;
+}
+
+.fgrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.fchip {
+  margin: 0 14rpx 14rpx 0;
+  padding: 14rpx 26rpx;
+  border-radius: 999rpx;
+  background: #f2f7ff;
+  color: #364b6d;
+  font-size: 24rpx;
+}
+
+.fchip.is-active {
+  background: linear-gradient(135deg, #4f93ff 0%, #2f6fed 100%);
+  box-shadow: 0 8rpx 18rpx rgba(47, 111, 237, 0.22);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.filter-panel-foot {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 30rpx calc(32rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #eaf1fb;
+  background: #ffffff;
+  box-shadow: 0 -12rpx 28rpx rgba(30, 75, 180, 0.06);
+}
+
+.filter-reset {
+  flex: 0 0 180rpx;
+  margin-right: 20rpx;
+}
+
+.filter-apply {
+  flex: 1;
+  position: relative;
+  z-index: 6;
+}
+
+/* ---------- 商品卡片 ---------- */
+
+.item-list {
+  padding: 10rpx 24rpx 28rpx;
+}
+
+.item-card {
+  display: flex;
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 22rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.06);
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(30, 75, 180, 0.07);
+}
+
+.item-cover-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  margin-right: 24rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.item-cover {
+  width: 188rpx;
+  height: 188rpx;
+}
+
+.item-cover .cover-char {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2rpx 10rpx rgba(30, 75, 180, 0.15);
+}
+
+.item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rpx 0;
+}
+
+.item-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1b2b45;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.item-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 12rpx;
+}
+
+.item-price {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #e8552f;
+  line-height: 1;
+}
+
+.item-tag {
+  margin-left: 14rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  background: #e8f2ff;
+  color: #205fcf;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.item-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #91a0b6;
+}
+
+.item-seller {
+  max-width: 180rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #445f86;
+}
+
+.item-dot {
+  margin: 0 8rpx;
+}
+
+.item-campus {
+  max-width: 240rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-time {
+  margin-left: auto;
+}

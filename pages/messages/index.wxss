@@ -1,0 +1,131 @@
+/* 消息中心：柔和头图卡片 + 会话卡片列表，未读数用珊瑚色角标 */
+
+.page-messages {
+  padding-bottom: 40rpx;
+}
+
+.messages-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx 24rpx 18rpx;
+  padding: 30rpx 30rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.07);
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f7ff 100%);
+  box-shadow: 0 10rpx 30rpx rgba(30, 75, 180, 0.06);
+}
+
+.messages-head-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1b2b45;
+}
+
+.messages-head-sub {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e8f2ff;
+  color: #205fcf;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.conv-list {
+  padding: 0 24rpx;
+}
+
+.conv-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(47, 111, 237, 0.06);
+  border-radius: 30rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 26rpx rgba(30, 75, 180, 0.06);
+}
+
+.conv-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f93ff 0%, #2f6fed 100%);
+  box-shadow: 0 8rpx 18rpx rgba(47, 111, 237, 0.20);
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.conv-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.conv-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.conv-name {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1b2b45;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.conv-time {
+  flex: 0 0 auto;
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #93a2b8;
+}
+
+.conv-item-title {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #2f6fed;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.conv-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #7889a3;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.conv-badge {
+  flex: 0 0 auto;
+  min-width: 34rpx;
+  height: 34rpx;
+  margin-left: 12rpx;
+  padding: 0 10rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #ff7f55, #ef5a33);
+  box-shadow: 0 4rpx 10rpx rgba(232, 85, 47, 0.25);
+  color: #ffffff;
+  font-size: 20rpx;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+/* 统一列表间距：16rpx */
+.cmt-thread, .msg-item, .rec-item {
+  margin-bottom: 16rpx;
+}

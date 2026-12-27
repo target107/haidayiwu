@@ -1,0 +1,89 @@
+<view class="page page-login">
+  <view class="login-brand">
+    <image class="login-logo" src="/assets/icons/app-icon.png" mode="aspectFit" />
+    <view class="login-brand-copy">
+      <view class="login-name">{{appName}}</view>
+      <view class="login-sub">{{subtitle}}</view>
+    </view>
+  </view>
+
+  <!-- 登录页示意卡：把「发布闲置 → 找到下一位同学」具象化 -->
+  <view class="login-showcase">
+    <view class="showcase-card showcase-book">
+      <view class="showcase-thumb showcase-thumb-book">
+        <image class="showcase-thumb-icon" src="/assets/icons/icon-book.png" mode="aspectFit" />
+      </view>
+      <view class="showcase-meta">
+        <view class="showcase-name">高数教材</view>
+        <view class="showcase-price">¥25</view>
+      </view>
+    </view>
+    <view class="showcase-swap">
+      <image class="showcase-swap-icon" src="/assets/icons/icon-swap-white.png" mode="aspectFit" />
+    </view>
+    <view class="showcase-card showcase-bike">
+      <view class="showcase-thumb showcase-thumb-bike">
+        <image class="showcase-thumb-icon" src="/assets/icons/icon-bike.png" mode="aspectFit" />
+      </view>
+      <view class="showcase-meta">
+        <view class="showcase-name">山地车</view>
+        <view class="showcase-price">¥480</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-features">
+    <view class="login-feature">
+      <image class="login-feature-icon" src="/assets/icons/icon-shield.png" mode="aspectFit" />
+      <text>校内当面交易</text>
+    </view>
+    <view class="login-feature">
+      <image class="login-feature-icon" src="/assets/icons/icon-campus.png" mode="aspectFit" />
+      <text>校区自提</text>
+    </view>
+    <view class="login-feature">
+      <image class="login-feature-icon" src="/assets/icons/icon-swap.png" mode="aspectFit" />
+      <text>闲置循环</text>
+    </view>
+  </view>
+
+  <view class="login-card card">
+    <view class="login-card-head">
+      <view class="login-card-title">欢迎回来</view>
+      <view class="login-card-sub">登录后继续发布闲置、聊天和查看收藏</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">学号</text>
+      <view class="login-input-wrap">
+        <image class="login-input-icon" src="/assets/icons/icon-id.png" mode="aspectFit" />
+        <input class="login-input"
+               value="{{studentId}}"
+               type="number"
+               maxlength="12"
+               placeholder="12 位学号"
+               bindinput="onStudentIdInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">密码</text>
+      <view class="login-input-wrap">
+        <image class="login-input-icon" src="/assets/icons/icon-lock.png" mode="aspectFit" />
+        <input class="login-input"
+               value="{{password}}"
+               password="true"
+               maxlength="32"
+               placeholder="请输入密码"
+               bindinput="onPasswordInput" />
+      </view>
+    </view>
+
+    <view class="btn-primary login-btn" bindtap="onSubmit">{{submitting ? '登录中…' : '登录'}}</view>
+  </view>
+
+  <view class="login-register">
+    <text class="login-register-text">还没有账号？</text>
+    <text class="login-register-link" bindtap="onGoRegister">注册一个账号</text>
+  </view>
+</view>

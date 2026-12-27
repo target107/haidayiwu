@@ -1,0 +1,116 @@
+/* 注册：渐变品牌区 + 悬浮表单卡片 + 返回登录入口 */
+
+.page-register {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 64rpx 44rpx 56rpx;
+  box-sizing: border-box;
+  background: linear-gradient(165deg, #f8fbff 0%, #eef5ff 52%, #e9f1fd 100%);
+}
+
+.page-register::before {
+  content: '';
+  position: absolute;
+  right: -140rpx;
+  top: -150rpx;
+  width: 420rpx;
+  height: 420rpx;
+  border-radius: 50%;
+  background: rgba(79, 147, 255, 0.10);
+}
+
+.page-register::after {
+  content: '';
+  position: absolute;
+  left: -130rpx;
+  bottom: 30rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background: rgba(232, 85, 47, 0.06);
+}
+
+.register-brand,
+.register-card,
+.register-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.register-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36rpx;
+}
+
+.register-logo {
+  display: block;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 38rpx;
+  box-shadow: 0 16rpx 36rpx rgba(47, 111, 237, 0.24);
+}
+
+.register-name {
+  margin-top: 22rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+  color: #1b2b45;
+}
+
+.register-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6b7f9c;
+}
+
+.register-card {
+  padding: 38rpx 32rpx 32rpx;
+  border-radius: 36rpx;
+  box-shadow: 0 20rpx 50rpx rgba(30, 75, 180, 0.10);
+}
+
+.field-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #1b2b45;
+}
+
+.picker-arrow {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #90a4c0;
+}
+
+.register-btn {
+  margin-top: 14rpx;
+}
+
+.register-foot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40rpx;
+}
+
+.register-foot-text {
+  font-size: 26rpx;
+  color: #6b7f9c;
+}
+
+.register-foot-link {
+  padding: 12rpx 8rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #2f6fed;
+}
